@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>의학용어 골든벨 퀴즈</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="quiz-panel" aria-labelledby="appTitle">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">의학용어 골든벨</p>
+            <h1 id="appTitle">뜻 보고 풀텀 쓰기</h1>
+          </div>
+          <div class="total-pill" id="totalText">200문항</div>
+        </header>
+
+        <div class="prompt-zone">
+          <div class="prompt-label">뜻</div>
+          <div class="meaning" id="meaningText">불러오는 중...</div>
+          <div class="question-meta" id="questionMeta"></div>
+        </div>
+
+        <form class="answer-form" id="answerForm">
+          <label class="sr-only" for="answerInput">의학용어 입력</label>
+          <input
+            id="answerInput"
+            name="answer"
+            type="text"
+            autocomplete="off"
+            autocapitalize="none"
+            spellcheck="false"
+            placeholder="의학용어 입력"
+          >
+          <button class="primary-button" id="submitButton" type="submit">채점</button>
+        </form>
+
+        <div class="action-row">
+          <button type="button" id="skipButton">넘기기</button>
+          <button type="button" id="dontKnowButton">몰랐음</button>
+          <button type="button" id="showButton">정답 보기</button>
+        </div>
+
+        <div class="feedback" id="feedback" hidden></div>
+      </section>
+
+      <aside class="side-panel" aria-label="학습 현황">
+        <section class="stats-section">
+          <h2>학습 현황</h2>
+          <div class="stats-grid">
+            <div class="stat-block">
+              <span class="stat-label">시도</span>
+              <strong id="attemptsText">0</strong>
+            </div>
+            <div class="stat-block">
+              <span class="stat-label">정답률</span>
+              <strong id="accuracyText">0%</strong>
+            </div>
+            <div class="stat-block">
+              <span class="stat-label">연속</span>
+              <strong id="streakText">0</strong>
+            </div>
+            <div class="stat-block">
+              <span class="stat-label">오답</span>
+              <strong id="wrongText">0</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="mode-section">
+          <h2>출제 범위</h2>
+          <div class="segmented" role="group" aria-label="출제 범위">
+            <button type="button" data-mode="all" class="is-active">전체</button>
+            <button type="button" data-mode="wrong">오답</button>
+            <button type="button" data-mode="heavy">집중</button>
+          </div>
+        </section>
+
+        <section class="priority-section">
+          <div class="section-title-row">
+            <h2>오답 우선순위</h2>
+            <button type="button" class="reset-button" id="resetButton">초기화</button>
+          </div>
+          <ol class="priority-list" id="priorityList"></ol>
+        </section>
+      </aside>
+    </main>
+
+    <script src="terms.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
